@@ -27,3 +27,6 @@ Thumbs.db
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Data files (hosted as GitHub Release assets — never commit locally)
+data/

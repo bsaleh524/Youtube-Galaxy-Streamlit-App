@@ -22,6 +22,20 @@ No extra configuration needed — Streamlit Community Cloud auto-detects `stream
 
 ## Data
 
-The star map data lives at `data/processed/plotly/starmap_data_big_tsne_trimmed_120_labeled.csv`.
+Star map data is hosted as a **GitHub Release asset** (Parquet format) — no large files in the repo.
 
-To regenerate this file (requires the ML pipeline), see the [Controversy-Early-Warning-System](https://github.com/SpookyPharaoh/Controversy-Early-Warning-System) repo and run `src/plots/starmap_builder.py`.
+- **Current asset URL:** `https://github.com/bsaleh524/Youtube-Galaxy-Streamlit-App/releases/download/v1.0/starmap_data.parquet`
+- The `PARQUET_URL` constant in `streamlit_app.py` points to this URL. Update it when releasing new data.
+- `@st.cache_data` ensures the file is only downloaded once per session.
+- The `data/` directory is in `.gitignore` — never commit data files to this repo.
+
+### Releasing new data
+
+1. Run the full pipeline in [Controversy-Early-Warning-System](https://github.com/bsaleh524/Controversy-Early-Warning-System):
+   ```bash
+   python src/plots/starmap_builder.py        # step 1: build CSV
+   # step 2: feed CSV to Gemini Pro to add cluster names
+   python src/plots/export_parquet.py         # step 3: convert to Parquet (prints release command)
+   ```
+2. Run the printed `gh release create vX.Y ...` command to upload to this repo's Releases.
+3. Update `PARQUET_URL` in `streamlit_app.py` to point to the new tag, then push.

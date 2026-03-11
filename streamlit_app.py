@@ -3,10 +3,8 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
-import os
 import requests  # Added for image fetching
 from io import BytesIO  # Added for image processing
-from pathlib import Path
 
 # --- Page Configuration ---
 st.set_page_config(
@@ -17,11 +15,7 @@ st.set_page_config(
 )
 
 # --- Configuration ---
-DATA_DIR = Path("data")
-# Keeping your specific path
-STARMAP_CSV_PATH = DATA_DIR / "processed/plotly/starmap_data_big_tsne_trimmed_120_labeled.csv"
-# STARMAP_JSON_PATH = DATA_DIR / "processed/graph/fandom_graph_data_combined.json"
-# STARMAP_JSON_PATH = DATA_DIR / "yt_api/graph_data.json"
+PARQUET_URL = "https://github.com/bsaleh524/Youtube-Galaxy-Streamlit-App/releases/download/v1.0/starmap_data.parquet"
 
 # --- Helper Function for Images ---
 @st.cache_data(show_spinner=False)
@@ -40,9 +34,8 @@ def get_image_from_url(url):
 
 # --- Data Loading ---
 @st.cache_data
-def load_starmap_data(filepath):
-    if not filepath.exists(): return None
-    df = pd.read_csv(filepath)
+def load_starmap_data(url):
+    df = pd.read_parquet(url, engine="pyarrow")
     if 'youtube_url' not in df.columns:
         df['youtube_url'] = ""
     df['youtube_url'] = df['youtube_url'].fillna("")
@@ -332,7 +325,11 @@ def main():
     tabs = st.tabs(["Galaxy", "Controversy"])
 
     with tabs[0]:
-        df_map = load_starmap_data(STARMAP_CSV_PATH)
+        try:
+            df_map = load_starmap_data(PARQUET_URL)
+        except Exception as e:
+            st.error(f"Failed to load star map data: {e}")
+            df_map = None
         if df_map is not None:
             st.metric("Total Creators in the Galaxy", f"{len(df_map):,}")
             if 'z' not in df_map.columns:
@@ -351,8 +348,6 @@ def main():
                                        height=max(600, len(all_clusters) * 22),
                                        paper_bgcolor='#0e1117', font=dict(color='white'))
                 st.plotly_chart(fig_dist, use_container_width=True)
-        else:
-            st.warning(f"No star map data found at {STARMAP_CSV_PATH}. Run 'src/starmap_builder.py'.")
 
     with tabs[1]:
         st.markdown(
