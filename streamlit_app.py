@@ -320,7 +320,7 @@ def main():
     Use the search box or highlight specific groups to discover creators and their connections.
     Created by SpookyPharaoh
     """)
-    st.link_button("🔔 Subscribe to SpookyPharaoh", "https://www.youtube.com/@SpookyPharaoh?sub_confirmation=1")
+    st.link_button("🔔 Subscribe to SpookyPharaoh", "https://www.youtube.com/@SpookyPharoah?sub_confirmation=1")
 
     tabs = st.tabs(["Galaxy", "Controversy"])
 
