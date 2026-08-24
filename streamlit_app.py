@@ -318,9 +318,7 @@ def main():
     st.markdown("""
     Explore the vast universe of YouTube creators clustered by content similarity.
     Use the search box or highlight specific groups to discover creators and their connections.
-    Created by SpookyPharaoh
     """)
-    st.link_button("🔔 Subscribe to SpookyPharaoh", "https://www.youtube.com/@SpookyPharoah?sub_confirmation=1")
 
     tabs = st.tabs(["Galaxy", "Controversy"])
 
