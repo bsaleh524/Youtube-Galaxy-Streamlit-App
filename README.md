@@ -1,5 +1,7 @@
 # Youtube Galaxy Streamlit App
 
+<img src="media/galaxy_gif_smaller.gif" >
+
 An interactive 3D visualization of YouTube creators clustered by content similarity. Explore the "Creator Galaxy" — a semantic star map where proximity means similar content.
 
 ## Local Development
